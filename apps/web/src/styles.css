@@ -1,0 +1,225 @@
+:root {
+  color: #172033;
+  font-family: Inter, "Noto Sans TC", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f5f7fb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  border-radius: 6px;
+  background: #1f5eff;
+  color: white;
+  cursor: pointer;
+  padding: 10px 14px;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.app {
+  margin: 0 auto;
+  max-width: 1180px;
+  padding: 24px;
+}
+
+.toolbar {
+  align-items: end;
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(260px, 1fr) minmax(320px, 520px);
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 30px;
+}
+
+h2 {
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+.toolbar p,
+.muted,
+.empty,
+.status {
+  color: #5c667a;
+}
+
+.controls {
+  display: grid;
+  gap: 10px;
+}
+
+.controls input[type="text"],
+.controls > input {
+  border: 1px solid #c8d0df;
+  border-radius: 6px;
+  min-width: 0;
+  padding: 11px 12px;
+}
+
+.check {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+}
+
+.status {
+  margin: 18px 0;
+}
+
+.empty,
+.summary,
+.risk,
+.gauntlet {
+  background: white;
+  border: 1px solid #d9e0ee;
+  border-radius: 8px;
+}
+
+.empty {
+  padding: 28px;
+}
+
+.summary {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 18px;
+  padding: 16px;
+}
+
+.summary span {
+  color: #5c667a;
+  display: block;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.summary strong {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.columns {
+  align-items: start;
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
+}
+
+.risk {
+  border-left: 6px solid #8792a8;
+  margin-bottom: 12px;
+  padding: 14px;
+}
+
+.risk-high {
+  border-left-color: #c62828;
+}
+
+.risk-med {
+  border-left-color: #b77b00;
+}
+
+.risk-low {
+  border-left-color: #2f6f3e;
+}
+
+.risk header {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.risk header span {
+  color: #5c667a;
+  font-size: 14px;
+}
+
+.risk p {
+  line-height: 1.55;
+  margin-top: 8px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.actions button + button {
+  background: #445066;
+}
+
+.gauntlet {
+  padding: 14px;
+}
+
+.notice {
+  background: #fff0f0;
+  border: 1px solid #ffc4c4;
+  border-radius: 6px;
+  color: #9d1f1f;
+  line-height: 1.5;
+  margin-bottom: 12px;
+  padding: 10px;
+}
+
+.checkline {
+  align-items: center;
+  border-bottom: 1px solid #eef2f7;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 58px 1fr;
+  padding: 10px 0;
+}
+
+.checkline:last-child {
+  border-bottom: 0;
+}
+
+.checkline span {
+  border-radius: 999px;
+  background: #eef2f7;
+  color: #445066;
+  font-size: 13px;
+  padding: 4px 8px;
+  text-align: center;
+}
+
+.dangerText {
+  color: #c62828;
+}
+
+@media (max-width: 820px) {
+  .toolbar,
+  .columns,
+  .summary {
+    grid-template-columns: 1fr;
+  }
+}

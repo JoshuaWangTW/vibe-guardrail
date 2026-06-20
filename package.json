@@ -1,0 +1,32 @@
+{
+  "name": "vibe-guardrail",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.13.1",
+  "scripts": {
+    "dev:server": "tsx apps/server/src/index.ts",
+    "dev:web": "vite apps/web --host 127.0.0.1 --port 5173",
+    "build:web": "vite build apps/web",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test \"apps/server/src/**/*.test.ts\""
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.19.6",
+    "@hono/node-ws": "^1.2.0",
+    "chokidar": "^4.0.3",
+    "hono": "^4.10.7",
+    "react": "^19.2.1",
+    "react-dom": "^19.2.1",
+    "zod": "^4.2.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.2",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.1.2",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.2.7"
+  }
+}
