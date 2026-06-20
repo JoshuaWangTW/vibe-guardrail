@@ -1,0 +1,22 @@
+interface:
+  display_name: "VIBE-GUARDRAIL"
+  short_description: "Local verifier that turns scanner findings into zh-TW risk cards"
+  default_prompt: "Use $vibe-guardrail to run or extend the local sidecar verifier for this project."
+compatibility:
+  canonical_format: "agent-skills"
+  adapter_targets:
+    - "openai"
+    - "generic"
+  activation:
+    mode: "manual"
+    paths: []
+  execution:
+    context: "inline"
+    shell: "powershell"
+  trust:
+    source_tier: "local"
+    remote_inline_execution: "forbid"
+    remote_metadata_policy: "allow-metadata-only"
+  degradation:
+    openai: "metadata-adapter"
+    generic: "neutral-source"
