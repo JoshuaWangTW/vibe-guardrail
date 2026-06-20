@@ -7,12 +7,16 @@ export function riskCardsFromFindings(findings: RawFinding[], provider?: LLMProv
 
 export async function translateFinding(finding: RawFinding, index: number, provider?: LLMProvider): Promise<RiskCard> {
   if (provider) {
-    const translated = parseTranslation(await provider.complete({
-      system:
-        "You translate static-analysis findings into plain Traditional Chinese for a non-programmer. Return only JSON.",
-      user: JSON.stringify(finding)
-    }));
-    if (translated) return toCard(finding, index, translated);
+    try {
+      const translated = parseTranslation(await provider.complete({
+        system:
+          "You translate static-analysis findings into plain Traditional Chinese for a non-programmer. Return only JSON.",
+        user: JSON.stringify(finding)
+      }));
+      if (translated) return toCard(finding, index, translated);
+    } catch {
+      // ponytail: local fallback keeps core verification usable without cloud keys.
+    }
   }
   return toCard(finding, index, localTranslate(finding));
 }
@@ -72,9 +76,8 @@ export function localTranslate(finding: RawFinding) {
 }
 
 export function parseTranslation(raw: string) {
-  const stripped = raw.replace(/^```(?:json)?/i, "").replace(/```$/i, "").trim();
   try {
-    const payload = JSON.parse(stripped);
+    const payload = JSON.parse(extractJson(raw));
     if (
       typeof payload.findingPlain === "string" &&
       typeof payload.consequencePlain === "string" &&
@@ -92,4 +95,16 @@ export function parseTranslation(raw: string) {
     return null;
   }
   return null;
+}
+
+export function extractJson(raw: string): string {
+  const stripped = raw.replace(/```(?:json)?/gi, "").replace(/```/g, "").trim();
+  const firstObject = stripped.indexOf("{");
+  const firstArray = stripped.indexOf("[");
+  const first = [firstObject, firstArray].filter((index) => index >= 0).sort((a, b) => a - b)[0];
+  if (first === undefined) return stripped;
+  const opener = stripped[first];
+  const closer = opener === "{" ? "}" : "]";
+  const last = stripped.lastIndexOf(closer);
+  return last >= first ? stripped.slice(first, last + 1) : stripped;
 }

@@ -105,7 +105,7 @@ h2 {
 .summary {
   display: grid;
   gap: 12px;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   margin-bottom: 18px;
   padding: 16px;
 }
@@ -176,8 +176,16 @@ h2 {
   background: #445066;
 }
 
-.gauntlet {
+.gauntlet,
+.governance {
   padding: 14px;
+}
+
+.governance {
+  background: white;
+  border: 1px solid #d9e0ee;
+  border-radius: 8px;
+  margin-bottom: 18px;
 }
 
 .notice {

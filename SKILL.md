@@ -40,6 +40,6 @@ Use this skill when the user wants to run VIBE-GUARDRAIL on a project, interpret
 
 ## Current Scope
 
-Implemented: M0 scaffold, M1 subprocess scanner engine, M2-lite local zh-TW risk-card translation, basic map UI, CI.
+Implemented: M0 scaffold, M1 subprocess scanner engine, M2 zh-TW risk-card translation with optional LLM adapter, basic map UI, governance artifacts, sidecar watch mode, adversarial review gate, CI.
 
-Not implemented yet: full LLM translation batching, adversarial review gate, MCP in-loop guardrail.
+Not hard-wired: Codacy/Semgrep MCP. Use `config/mcp.guardrails.example.json` when the user's IDE or coding agent supports MCP forwarding.

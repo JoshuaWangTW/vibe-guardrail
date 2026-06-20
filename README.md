@@ -16,6 +16,9 @@ Open `http://127.0.0.1:5173`, create a session with a project path, then click a
 
 - M0: repo scaffold, config, server, web, local SQLite store.
 - M1: subprocess scanner runner, git/file ingestion, JSON normalizers, setup warnings.
-- M2-lite: zh-TW risk cards via local fallback translator, with LLM adapter interface ready.
+- M2: zh-TW risk cards via local fallback or optional Anthropic/OpenAI adapter.
+- M3: sidecar watch mode and governance artifacts: Constitution -> Specify -> Plan -> Tasks -> Implement.
+- M4: adversarial review gate with optional second model or local fallback checks.
+- M5 boundary: optional MCP config example for Semgrep/Codacy Guardrails.
 
-Skipped for now: MCP hooks and full adversarial review. Add when M0-M2 stay stable.
+Skipped: hard dependency on Codacy/Semgrep MCP. Core stays local; MCP is optional.

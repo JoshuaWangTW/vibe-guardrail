@@ -4,10 +4,13 @@ export function gateFromCards(cards: RiskCard[], l2Missing: boolean): Gate {
   const highOpen = cards.some((card) => card.severity === "HIGH" && card.resolution !== "FIXED");
   const styleOpen = cards.some((card) => card.source === "lint" && card.resolution === "OPEN");
   const sastOpen = cards.some((card) => card.source === "sast" && card.resolution === "OPEN");
+  const adversarialCards = cards.filter((card) => card.source === "adversarial_review");
+  const adversarialHighOpen = adversarialCards.some((card) => card.severity === "HIGH" && card.resolution === "OPEN");
   const blockedReasons = [
     highOpen ? "仍有高風險項目未修正。" : "",
     l2Missing ? "L2 SAST 工具缺失，不能當作通過。" : "",
-    sastOpen ? "仍有 SAST 風險未處理。" : ""
+    sastOpen ? "仍有 SAST 風險未處理。" : "",
+    adversarialHighOpen ? "對抗式 review 找到高風險問題。" : ""
   ].filter(Boolean);
 
   return {
@@ -16,7 +19,7 @@ export function gateFromCards(cards: RiskCard[], l2Missing: boolean): Gate {
       l1Style: styleOpen ? "FAIL" : "PASS",
       l2Sast: l2Missing || sastOpen ? "FAIL" : "PASS",
       l3Review: "NA",
-      adversarialReview: "NA",
+      adversarialReview: adversarialCards.length ? (adversarialHighOpen ? "FAIL" : "PASS") : "NA",
       behavioralCheckDone: "NO"
     },
     verdict: blockedReasons.length ? "BLOCK" : "PASS",
@@ -42,6 +45,7 @@ export function compileGoLive(session: Session) {
       { label: "所有決策都已選定", pass: !unresolved },
       { label: "所有高風險項目都已修正", pass: !highOpen },
       { label: "L2 SAST 沒有阻擋項", pass: !gateBlocked },
+      { label: "對抗式 review 已通過或殘留風險已命名", pass: !session.gates.some((gate) => gate.checks.adversarialReview === "FAIL") },
       { label: "已完成手動行為測試", pass: false },
       { label: "已有小範圍試上線計畫", pass: false }
     ],

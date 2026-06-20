@@ -1,0 +1,13 @@
+{
+  "purpose": "Optional in-loop guardrail config. Core VIBE-GUARDRAIL works without MCP.",
+  "semgrep": {
+    "enabled": false,
+    "note": "Use Semgrep MCP from the installed semgrep binary when your coding agent supports MCP.",
+    "feedsInto": "RiskCard.source=sast"
+  },
+  "codacyGuardrails": {
+    "enabled": false,
+    "note": "Install Codacy Guardrails in the IDE/agent surface, then forward findings to VIBE-GUARDRAIL as RawFinding.",
+    "feedsInto": "RiskCard.source=sast"
+  }
+}

@@ -93,3 +93,19 @@ export const SessionSchema = z.object({
   highStakes: z.boolean()
 });
 export type Session = z.infer<typeof SessionSchema>;
+
+export const GovernanceArtifactSchema = z.object({
+  phase: z.enum(["CONSTITUTION", "SPECIFY", "PLAN", "TASKS", "IMPLEMENT"]),
+  path: z.string(),
+  exists: z.boolean(),
+  summary: z.string()
+});
+export type GovernanceArtifact = z.infer<typeof GovernanceArtifactSchema>;
+
+export const GovernanceStatusSchema = z.object({
+  root: z.string(),
+  artifacts: z.array(GovernanceArtifactSchema),
+  ready: z.boolean(),
+  missing: z.array(z.string())
+});
+export type GovernanceStatus = z.infer<typeof GovernanceStatusSchema>;
